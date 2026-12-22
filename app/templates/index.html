@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediConnect | Find Your Specialist</title>
+
+    <meta name="description"
+          content="Discover medical specialists and explore healthcare providers across Kenya with MediConnect.">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">+</span>
+            Medi<span>Connect</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="#specialties">Specialties</a>
+            <a href="#doctors">Find a Doctor</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#doctors" class="nav-button">
+            Find a Specialist
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                YOUR HEALTHCARE CONNECTION
+            </span>
+
+            <h1>
+                Find the right doctor.
+                <span>Without the hassle.</span>
+            </h1>
+
+            <p>
+                Discover trusted medical specialists, explore
+                healthcare providers and find the right place
+                to begin your healthcare journey.
+            </p>
+
+            <!-- SEARCH FORM -->
+            <form action="/" method="GET" class="search-box">
+
+                <div class="search-field">
+                    <label for="search">Doctor or specialty</label>
+
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        placeholder="e.g. Cardiologist"
+                        value="{{ search }}">
+                </div>
+
+                <div class="search-field">
+                    <label for="location">Location</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="e.g. Nairobi"
+                        value="{{ selected_location }}">
+                </div>
+
+                <button type="submit" class="search-button">
+                    Search Doctors
+                </button>
+
+            </form>
+
+            <div class="hero-note">
+                <span>✓</span>
+                Explore medical specialties across Kenya
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-decoration decoration-one"></div>
+            <div class="hero-decoration decoration-two"></div>
+
+            <div class="hero-card">
+                <div class="medical-symbol">✚</div>
+
+                <h3>Healthcare, connected.</h3>
+
+                <p>
+                    Bringing patients and medical
+                    professionals closer together.
+                </p>
+
+                <div class="hero-card-bottom">
+                    <span class="status-dot"></span>
+                    Designed for Kenya
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="intro" id="about">
+
+        <span class="section-label">WELCOME TO MEDICONNECT</span>
+
+        <h2>
+            Your search for better healthcare
+            <span>starts here.</span>
+        </h2>
+
+        <p>
+            Finding a specialist should be simple.
+            MediConnect brings different medical specialties
+            and healthcare providers together in one convenient place.
+        </p>
+
+    </section>
+
+
+    <!-- SPECIALTIES -->
+    <section class="specialties-section" id="specialties">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">EXPLORE SPECIALTIES</span>
+                <h2>Find the care you need</h2>
+                <p>Explore our medical specialty categories.</p>
+            </div>
+
+            <a href="#doctors" class="text-link">
+                Browse doctors →
+            </a>
+        </div>
+
+        <div class="specialty-grid">
+
+            {% for specialty in specialties[:12] %}
+
+            <a class="specialty-card"
+               href="/?specialty={{ specialty|urlencode }}#doctors">
+
+                <div class="specialty-icon">
+                    {% if specialty == "Cardiologist" %}
+                        ♥
+                    {% elif specialty == "Neurologist" %}
+                        ◉
+                    {% elif specialty == "Gynecologist" %}
+                        ♀
+                    {% elif specialty == "Urologist" %}
+                        ⊕
+                    {% elif specialty == "Pediatrician" %}
+                        ♡
+                    {% elif specialty == "Dermatologist" %}
+                        ✧
+                    {% elif specialty == "Ophthalmologist" %}
+                        ◎
+                    {% elif specialty == "Nephrologist" %}
+                        ◈
+                    {% elif specialty == "Endocrinologist" %}
+                        ◌
+                    {% elif specialty == "Neurosurgeon" %}
+                        ✚
+                    {% elif specialty == "Obstetrician" %}
+                        ♡
+                    {% else %}
+                        ✚
+                    {% endif %}
+                </div>
+
+                <h3>{{ specialty }}</h3>
+
+                <span>Explore specialists →</span>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="all-specialties">
+            <a href="#doctors" class="outline-button">
+                Explore all medical specialties
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- DOCTOR DIRECTORY -->
+    <section class="doctors-section" id="doctors">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">OUR DIRECTORY</span>
+                <h2>Explore medical specialists</h2>
+                <p>
+                    Browse our demonstration healthcare profiles.
+                </p>
+            </div>
+
+            <span class="doctor-count">
+                {{ doctors|length }} results
+            </span>
+        </div>
+
+        {% if doctors %}
+
+        <div class="doctor-grid">
+
+            {% for doctor in doctors %}
+
+            <article class="doctor-card">
+
+                <div class="doctor-top">
+
+                    <div class="doctor-avatar">
+                        {{ doctor.initials }}
+                    </div>
+
+                    <span class="demo-tag">Demo profile</span>
+
+                </div>
+
+                <div class="doctor-details">
+
+                    <span class="doctor-specialty">
+                        {{ doctor.specialty }}
+                    </span>
+
+                    <h3>{{ doctor.name }}</h3>
+
+                    <p class="doctor-description">
+                        {{ doctor.description }}
+                    </p>
+
+                    <div class="doctor-info">
+                        <span>⌖ {{ doctor.location }}, Kenya</span>
+                        <span>◷ {{ doctor.experience }} experience</span>
+                    </div>
+
+                    <div class="doctor-bottom">
+
+                        <div>
+                            <span class="fee-label">
+                                Demonstration fee
+                            </span>
+
+                            <strong>{{ doctor.fee }}</strong>
+                        </div>
+
+                        <span class="profile-label">
+                            Sample profile
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">⌕</div>
+
+            <h3>No matching doctors found</h3>
+
+            <p>
+                Try another specialty or location.
+            </p>
+
+            <a href="/" class="outline-button">
+                Clear search
+            </a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
+
+        <div>
+            <span class="section-label">MEDICONNECT</span>
+
+            <h2>
+                Bringing healthcare
+                closer to everyone.
+            </h2>
+
+            <p>
+                Our vision is to make specialist healthcare
+                easier to discover throughout Kenya.
+            </p>
+        </div>
+
+        <a href="#specialties" class="cta-button">
+            Explore Specialties →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="/" class="logo footer-logo">
+            <span class="logo-icon">+</span>
+            Medi<span>Connect</span>
+        </a>
+
+        <p>
+            One platform. Every specialty. Easier access to care.
+        </p>
+
+        <p class="footer-disclaimer">
+            Demonstration project. Sample doctor profiles and fees
+            are fictional and do not represent real healthcare providers.
+        </p>
+
+        <div class="footer-bottom">
+            © 2026 MediConnect. Academic capstone prototype.
+        </div>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
